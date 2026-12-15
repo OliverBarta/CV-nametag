@@ -7,6 +7,7 @@ function App() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const latestResult = useRef<FaceLandmarkerResult | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const nameRef = useRef("Enter name");
   const [points, setPoints] = useState<NormalizedLandmark[]>([]);
 
   useEffect(() => {
@@ -46,18 +47,27 @@ function App() {
           const heightMarkerTop = 10;
           const heightMarkerBot = 200;
 
-          const nametagWidth = Math.abs(places[leftMarker].x - places[rightMarker].x) * canvasWidth * 2;
-          const nametagHeight = nametagWidth / 4;
+          
+          const nametagHeight = Math.abs(places[leftMarker].x - places[rightMarker].x) * canvasWidth / 2;
+          let nametagName: string = "";
+          if (nameRef.current === "") {
+            nametagName = "Enter name";
+          } else {
+            nametagName = nameRef.current;
+          }
+
+          ctx.font = String(nametagHeight)+"px MinecraftFont";
+          const textWidth = ctx.measureText(nametagName).width;
+
+          const nametagWidth = textWidth + nametagHeight / 2;
 
           const posy = (places[heightMarkerTop].y - (places[heightMarkerBot].y - places[heightMarkerTop].y)) * canvasHeight;
           const posx = (places[leftMarker].x + places[rightMarker].x) / 2 * canvasWidth - nametagWidth / 2;
           
-          
           ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
           ctx.fillRect(posx, posy, nametagWidth, nametagHeight);
           ctx.fillStyle = "white";
-          ctx.font = "12px sans-serif";
-          ctx.fillText("You", posx, posy);
+          ctx.fillText(nametagName, posx - textWidth/2 + nametagWidth/2, posy + nametagHeight /1.1);
           
           // for (let i: number =0; i<places.length; i ++) {
           //   ctx.fillStyle = "grey";
@@ -85,8 +95,8 @@ function App() {
           <video className="videoFeed" ref={videoRef} autoPlay playsInline />
           <canvas className="canvasClass" ref={canvasRef}/>
         </div>
+        <input defaultValue={nameRef.current} onChange={(e) => {nameRef.current = e.target.value}}/>
         <p>{JSON.stringify(points)}</p>
-        <p>test</p>
       </div>
     </>
   )

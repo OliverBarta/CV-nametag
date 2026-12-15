@@ -7,6 +7,7 @@
 
 .canvasClass {
   position: relative;
+
   width: auto;
   height: auto;
   border-radius: 10px;
@@ -14,4 +15,10 @@
 
 .canvasAndCameraDiv {
   background: green;
+}
+
+
+@font-face {
+  font-family: 'MinecraftFont';
+  src: url('./assets/Minecraft.ttf');
 }
