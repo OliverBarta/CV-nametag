@@ -1,0 +1,17 @@
+.videoFeed {
+  position: absolute;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+}
+
+.canvasClass {
+  position: relative;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+}
+
+.canvasAndCameraDiv {
+  background: green;
+}
