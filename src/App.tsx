@@ -67,7 +67,7 @@ function App() {
           ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
           ctx.fillRect(posx, posy, nametagWidth, nametagHeight);
           ctx.fillStyle = "white";
-          ctx.fillText(nametagName, posx - textWidth/2 + nametagWidth/2, posy + nametagHeight /1.1);
+          ctx.fillText(nametagName, posx - textWidth/2 + nametagWidth/2, posy + nametagHeight / 1.125);
           
           // for (let i: number =0; i<places.length; i ++) {
           //   ctx.fillStyle = "grey";
@@ -80,23 +80,23 @@ function App() {
     })();
   }, [])
 
-  useEffect(() => {
-    const id = setInterval(() => {
-      setPoints(latestResult.current?.faceLandmarks[0] ?? []);
-      console.log(latestResult.current?.faceLandmarks[0][0])
-    }, 200)
-    return () => clearInterval(id);
-  }, [])
+  // useEffect(() => {
+  //   const id = setInterval(() => {
+  //     setPoints(latestResult.current?.faceLandmarks[0] ?? []);
+  //     console.log(latestResult.current?.faceLandmarks[0][0])
+  //   }, 200)
+  //   return () => clearInterval(id);
+  // }, [])
 
   return (
     <>
       <div>
+        <input className="inputClass" defaultValue={nameRef.current} onChange={(e) => {nameRef.current = e.target.value}}/>
         <div className="canvasAndCameraDiv">
           <video className="videoFeed" ref={videoRef} autoPlay playsInline />
           <canvas className="canvasClass" ref={canvasRef}/>
         </div>
-        <input defaultValue={nameRef.current} onChange={(e) => {nameRef.current = e.target.value}}/>
-        <p>{JSON.stringify(points)}</p>
+        {/* <p>{JSON.stringify(points)}</p> */}
       </div>
     </>
   )

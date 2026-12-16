@@ -1,24 +1,29 @@
+@font-face {
+  font-family: 'MinecraftFont';
+  src: url('./assets/Minecraft.ttf');
+}
+
 .videoFeed {
   position: absolute;
-  width: auto;
-  height: auto;
   border-radius: 10px;
 }
 
 .canvasClass {
   position: relative;
-
-  width: auto;
-  height: auto;
   border-radius: 10px;
 }
 
 .canvasAndCameraDiv {
-  background: green;
+  display: flex;
+  justify-content: center;
 }
 
-
-@font-face {
+.inputClass {
+  all: unset;
+  display: flex;
   font-family: 'MinecraftFont';
-  src: url('./assets/Minecraft.ttf');
+  font-size: 50px;
+  width: 100vw;
+  text-align: center;
 }
+
